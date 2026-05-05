@@ -1,7 +1,7 @@
 FROM node:22-slim
 
 # Cache-bust marker: bump this string to force a clean rebuild of all subsequent layers.
-ARG CACHE_BUST=2026-05-04-watcher-init
+ARG CACHE_BUST=2026-05-05-watcher-persona
 RUN echo "[build] cache-bust marker: $CACHE_BUST"
 
 RUN npm install -g openclaw
@@ -11,6 +11,8 @@ COPY telegram-allowFrom.json /root/.openclaw/credentials/telegram-default-allowF
 
 WORKDIR /app
 COPY entrypoint.sh /app/entrypoint.sh
+COPY AGENTS.md /app/AGENTS.md
+COPY IDENTITY.md /app/IDENTITY.md
 RUN chmod +x /app/entrypoint.sh && echo "[build] entrypoint.sh installed:" && head -3 /app/entrypoint.sh
 
 ENV NODE_OPTIONS=--dns-result-order=ipv4first

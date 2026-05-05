@@ -1,7 +1,19 @@
 #!/bin/sh
 set -e
 mkdir -p /root/.openclaw/credentials
+mkdir -p /root/.openclaw/workspace
 printf '%s' "$OPENCLAW_CONFIG" > /root/.openclaw/openclaw.json
+
+# Drop bootstrap context files into the workspace so OpenClaw loads them
+# as agent identity / instructions on every session.
+if [ -f /app/AGENTS.md ]; then
+  cp /app/AGENTS.md /root/.openclaw/workspace/AGENTS.md
+  echo "[entrypoint] AGENTS.md installed ($(wc -c < /root/.openclaw/workspace/AGENTS.md) bytes)"
+fi
+if [ -f /app/IDENTITY.md ]; then
+  cp /app/IDENTITY.md /root/.openclaw/workspace/IDENTITY.md
+  echo "[entrypoint] IDENTITY.md installed ($(wc -c < /root/.openclaw/workspace/IDENTITY.md) bytes)"
+fi
 
 # === BUSINESS HOURS GATE ===
 # Bot runs only between 8 AM and 6 PM CDT (13:00-23:00 UTC).
